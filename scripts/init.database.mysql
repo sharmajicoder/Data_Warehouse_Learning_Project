@@ -1,0 +1,58 @@
+/*
+===============================================================================
+Create DataWarehouse Database
+===============================================================================
+
+Script Purpose:
+    This script creates a new database named 'DataWarehouse'.
+    If the database already exists, it is dropped and recreated to ensure
+    a clean environment for development and testing.
+
+    Since MySQL does not support multiple schemas within a database like
+    SQL Server, the Bronze, Silver, and Gold layers will be implemented
+    using table naming conventions (e.g., bronze_customers,
+    silver_customers, gold_sales_summary).
+
+Warning:
+    Running this script will permanently delete the existing
+    'DataWarehouse' database and all of its data.
+
+    Ensure you have a backup before executing this script in a
+    production environment.
+===============================================================================
+*/
+
+Drop the database if it already exists
+DROP DATABASE IF EXISTS DataWarehouse;
+
+Create a new database
+CREATE DATABASE DataWarehouse;
+
+Select the database
+USE DataWarehouse;
+
+===========================================
+Create Tables
+(MySQL doesn't support separate schemas like SQL Server)
+===========================================
+
+Bronze Layer (Raw Data)
+CREATE TABLE bronze_customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(100),
+    city VARCHAR(100)
+);
+
+Silver Layer (Cleaned Data)
+CREATE TABLE silver_customers (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(100),
+    city VARCHAR(100)
+);
+
+Gold Layer (Business Layer)
+CREATE TABLE gold_customer_summary (
+    customer_id INT PRIMARY KEY,
+    total_orders INT,
+    total_sales DECIMAL(10,2)
+);
